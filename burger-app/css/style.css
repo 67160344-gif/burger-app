@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #FF4757;
+    --primary-hover: #FF6B81;
+    --secondary-color: #FFA502;
+    --dark-color: #1E272E;
+    --bg-color: #F8F9FA;
+    --white: #FFFFFF;
+    --gray-light: #F1F2F6;
+    --gray-text: #747D8C;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* ปรับเป็นเต็มจอ Responsive */
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--white);
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+}
+
+/* Header เต็มจอ */
+.app-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: var(--white);
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(255, 71, 87, 0.2);
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.app-header p {
+    margin: 6px 0 0 0;
+    font-size: 0.95rem;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+.btn-back {
+    color: var(--white);
+    text-decoration: none;
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    transition: background 0.2s;
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.app-content {
+    flex: 1;
+    padding: 30px 20px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.section-title {
+    color: var(--dark-color);
+    margin: 0 0 24px 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* แสดงผลการ์ดแบบ Responsive Grid */
+.burger-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* การ์ดรายการอาหาร */
+.burger-card {
+    background: var(--white);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-card);
+    transition: all 0.25s ease;
+}
+
+.burger-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+    border-color: rgba(255, 71, 87, 0.3);
+}
+
+.burger-info {
+    flex: 1;
+    padding-right: 16px;
+}
+
+.burger-info h4 {
+    margin: 0 0 6px 0;
+    color: var(--dark-color);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.burger-desc {
+    margin: 0 0 12px 0;
+    color: var(--gray-text);
+    font-size: 0.88rem;
+    line-height: 1.4;
+    font-weight: 300;
+}
+
+.burger-price {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+/* ปุ่มควบคุมจำนวน (+/-) */
+.burger-action {
+    display: flex;
+    align-items: center;
+    background: var(--gray-light);
+    border-radius: 25px;
+    padding: 4px;
+}
+
+.btn-qty {
+    background: var(--white);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--dark-color);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-qty:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.qty-count {
+    margin: 0 12px;
+    font-weight: 600;
+    min-width: 18px;
+    text-align: center;
+    font-size: 1.05rem;
+}
+
+/* แถบสรุปราคา Fixed ด้านล่าง */
+.app-footer {
+    position: sticky;
+    bottom: 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+    box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.cart-summary {
+    font-size: 1.1rem;
+    color: var(--gray-text);
+}
+
+#total-price {
+    color: var(--primary-color);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-left: 8px;
+}
+
+.btn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    width: auto;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), #FF6B81);
+    color: white;
+    box-shadow: 0 6px 18px rgba(255, 71, 87, 0.35);
+}
+
+.btn-primary:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(255, 71, 87, 0.45);
+}
+
+.btn-primary:disabled {
+    background: #E4E7EB;
+    color: #A4B0BE;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background-color: var(--gray-light);
+    color: var(--dark-color);
+}
+
+/* ฟอร์มกรอกข้อมูล */
+.form-group { margin-bottom: 18px; }
+.form-control {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid #E8E8E8;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    font-family: inherit;
+}

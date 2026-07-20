@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตะกร้าสินค้า | Burger Dash</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <a href="../index.html" class="btn-back">⬅</a>
+            <h1>🛒 ตะกร้าของฉัน</h1>
+        </header>
+
+        <main class="app-content">
+            <h3 class="section-title">รายการที่เลือก</h3>
+            <div id="cart-list" class="burger-grid"></div>
+            <div id="empty-cart-msg" style="display: none; text-align: center; padding: 60px 0; color: #747D8C;">
+                <p style="font-size: 4rem; margin: 0;">🍔</p>
+                <p style="font-size: 1.2rem;">ยังไม่มีรายการอาหารในตะกร้า</p>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <div class="cart-summary">
+                <span>ราคารวมทั้งหมด: <strong id="cart-total-price">฿0</strong></span>
+            </div>
+            <button id="btn-to-checkout" class="btn btn-primary" disabled>ดำเนินการสั่งซื้อ</button>
+        </footer>
+    </div>
+
+    <script>
+        let cart = JSON.parse(sessionStorage.getItem('burger_cart')) || {};
+
+        function renderCart() {
+            const container = document.getElementById('cart-list');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const btnCheckout = document.getElementById('btn-to-checkout');
+            const keys = Object.keys(cart);
+
+            container.innerHTML = '';
+
+            if (keys.length === 0) {
+                emptyMsg.style.display = 'block';
+                btnCheckout.disabled = true;
+                document.getElementById('cart-total-price').innerText = '฿0';
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+            btnCheckout.disabled = false;
+            let total = 0;
+
+            keys.forEach(id => {
+                const item = cart[id];
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+
+                const itemCard = document.createElement('div');
+                itemCard.className = 'burger-card';
+                itemCard.innerHTML = `
+                    <div class="burger-info">
+                        <h4>${item.name}</h4>
+                        <span class="burger-price">฿${item.price} × ${item.qty} = ฿${itemTotal}</span>
+                    </div>
+                    <div class="burger-action">
+                        <button class="btn-qty" onclick="updateQty('${id}', -1)">-</button>
+                        <span class="qty-count">${item.qty}</span>
+                        <button class="btn-qty" onclick="updateQty('${id}', 1)">+</button>
+                    </div>
+                `;
+                container.appendChild(itemCard);
+            });
+
+            document.getElementById('cart-total-price').innerText = `฿${total}`;
+        }
+
+        function updateQty(id, change) {
+            if (cart[id]) {
+                cart[id].qty += change;
+                if (cart[id].qty <= 0) delete cart[id];
+                sessionStorage.setItem('burger_cart', JSON.stringify(cart));
+                renderCart();
+            }
+        }
+
+        document.getElementById('btn-to-checkout').addEventListener('click', () => {
+            window.location.href = '03-checkout.html';
+        });
+
+        renderCart();
+    </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KFD | Krispy Fried Dash</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>🍗 KFD</h1>
+            <p>Krispy Fried Dash - กรอบอร่อย สดใหม่ ส่งตรงถึงหน้าบ้านคุณ</p>
+        </header>
+        
+        <main class="app-content">
+            <h3 class="section-title">เมนูอร่อยแนะนำ</h3>
+            
+            <div class="burger-grid">
+                <!-- เมนูที่ 1 -->
+                <div class="burger-card" data-id="1" data-name="คลาสสิกชีสเบอร์เกอร์" data-price="129">
+                    <div class="burger-info">
+                        <h4>คลาสสิกชีสเบอร์เกอร์</h4>
+                        <p class="burger-desc">เนื้อโคขุนย่างชุ่มฉ่ำ ท็อปด้วยเชดดาร์ชีสเยิ้มๆ</p>
+                        <span class="burger-price">฿129</span>
+                    </div>
+                    <div class="burger-action">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-count">0</span>
+                        <button class="btn-qty plus">+</button>
+                    </div>
+                </div>
+
+                <!-- เมนูที่ 2 -->
+                <div class="burger-card" data-id="2" data-name="ดับเบิ้ลเบคอนคริสปี" data-price="189">
+                    <div class="burger-info">
+                        <h4>ดับเบิ้ลเบคอนคริสปี</h4>
+                        <p class="burger-desc">เนื้อสองชั้น เบคอนกรอบจุใจ และหอมเจียวผัดเนย</p>
+                        <span class="burger-price">฿189</span>
+                    </div>
+                    <div class="burger-action">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-count">0</span>
+                        <button class="btn-qty plus">+</button>
+                    </div>
+                </div>
+
+                <!-- เมนูที่ 3 -->
+                <div class="burger-card" data-id="3" data-name="สไปซี่ชิกเก้นเบอร์เกอร์" data-price="109">
+                    <div class="burger-info">
+                        <h4>สไปซี่ชิกเก้นเบอร์เกอร์</h4>
+                        <p class="burger-desc">ไก่ทอดกรอบซอสสไปซี่เกาหลี เผ็ดจัดจ้านโดนใจ</p>
+                        <span class="burger-price">฿109</span>
+                    </div>
+                    <div class="burger-action">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-count">0</span>
+                        <button class="btn-qty plus">+</button>
+                    </div>
+                </div>
+
+                <!-- เมนูที่ 4 -->
+                <div class="burger-card" data-id="4" data-name="ดับเบิ้ลชีสซูพรีม" data-price="169">
+                    <div class="burger-info">
+                        <h4>ดับเบิ้ลชีสซูพรีม</h4>
+                        <p class="burger-desc">จัดเต็มกับเชดดาร์ชีสและมอสซาเรลล่าชีสแบบยืดๆ</p>
+                        <span class="burger-price">฿169</span>
+                    </div>
+                    <div class="burger-action">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-count">0</span>
+                        <button class="btn-qty plus">+</button>
+                    </div>
+                </div>
+
+                <!-- เมนูที่ 5 -->
+                <div class="burger-card" data-id="5" data-name="ฟิชแอนด์ชิปส์เบอร์เกอร์" data-price="139">
+                    <div class="burger-info">
+                        <h4>ฟิชแอนด์ชิปส์เบอร์เกอร์</h4>
+                        <p class="burger-desc">ปลากระพงทอดกรอบ ราดซอสทาร์ทาร์สูตรเข้มข้น</p>
+                        <span class="burger-price">฿139</span>
+                    </div>
+                    <div class="burger-action">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-count">0</span>
+                        <button class="btn-qty plus">+</button>
+                    </div>
+                </div>
+
+                <!-- เมนูที่ 6 -->
+                <div class="burger-card" data-id="6" data-name="ทรัฟเฟิลมัชรูมเบอร์เกอร์" data-price="219">
+                    <div class="burger-info">
+                        <h4>ทรัฟเฟิลมัชรูมเบอร์เกอร์</h4>
+                        <p class="burger-desc">เนื้อแองกัสพรีเมียม ผสานซอสเห็ดทรัฟเฟิลแท้หอมกรุ่น</p>
+                        <span class="burger-price">฿219</span>
+                    </div>
+                    <div class="burger-action">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-count">0</span>
+                        <button class="btn-qty plus">+</button>
+                    </div>
+                </div>
+
+                <!-- เมนูที่ 7 -->
+                <div class="burger-card" data-id="7" data-name="BBQ หมูคุโรบูตะเบอร์เกอร์" data-price="149">
+                    <div class="burger-info">
+                        <h4>BBQ หมูคุโรบูตะเบอร์เกอร์</h4>
+                        <p class="burger-desc">หมูคุโรบูตะนุ่มย่างซอสบาร์บีคิวเข้มข้น หอมกลิ่นเตาถ่าน</p>
+                        <span class="burger-price">฿149</span>
+                    </div>
+                    <div class="burger-action">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-count">0</span>
+                        <button class="btn-qty plus">+</button>
+                    </div>
+                </div>
+
+                <!-- เมนูที่ 8 -->
+                <div class="burger-card" data-id="8" data-name="เฟรนช์ฟรายส์ชีสทะลัก" data-price="79">
+                    <div class="burger-info">
+                        <h4>เฟรนช์ฟรายส์ชีสทะลัก</h4>
+                        <p class="burger-desc">มันฝรั่งแท่งใหญ่ทอดกรอบ ราดซอสชีสอุ่นๆ โรยเบคอนบิตส์</p>
+                        <span class="burger-price">฿79</span>
+                    </div>
+                    <div class="burger-action">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-count">0</span>
+                        <button class="btn-qty plus">+</button>
+                    </div>
+                </div>
+
+                <!-- เมนูที่ 9 -->
+                <div class="burger-card" data-id="9" data-name="หอมทอดกรอบซอสบาร์บีคิว" data-price="69">
+                    <div class="burger-info">
+                        <h4>หอมทอดกรอบซอสบาร์บีคิว</h4>
+                        <p class="burger-desc">หอมหัวใหญ่ชุบแป้งทอดกรอบนอกนุ่มใน เสิร์ฟคู่ดิปบาร์บีคิว</p>
+                        <span class="burger-price">฿69</span>
+                    </div>
+                    <div class="burger-action">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-count">0</span>
+                        <button class="btn-qty plus">+</button>
+                    </div>
+                </div>
+
+                <!-- เมนูที่ 10 -->
+                <div class="burger-card" data-id="10" data-name="โค้กเย็นเจี๊ยบ (กระป๋อง)" data-price="35">
+                    <div class="burger-info">
+                        <h4>โค้กเย็นเจี๊ยบ (กระป๋อง)</h4>
+                        <p class="burger-desc">เครื่องดื่มโคคาโคล่าเย็นฉ่ำ เพิ่มความสดชื่นตัดเลี่ยน</p>
+                        <span class="burger-price">฿35</span>
+                    </div>
+                    <div class="burger-action">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-count">0</span>
+                        <button class="btn-qty plus">+</button>
+                    </div>
+                </div>
+
+                <!-- เมนูที่ 11 -->
+                <div class="burger-card" data-id="11" data-name="มิลค์เชคสตรอว์เบอร์รี" data-price="89">
+                    <div class="burger-info">
+                        <h4>มิลค์เชคสตรอว์เบอร์รี</h4>
+                        <p class="burger-desc">นมสดปั่นไอศกรีมวานิลลา เข้มข้นหอมหวานสตรอว์เบอร์รี</p>
+                        <span class="burger-price">฿89</span>
+                    </div>
+                    <div class="burger-action">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-count">0</span>
+                        <button class="btn-qty plus">+</button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <div class="cart-summary">
+                <span>รวมทั้งหมด: <strong id="total-price">฿0</strong></span>
+            </div>
+            <button id="btn-go-to-cart" class="btn btn-primary" disabled>ดูตะกร้าสินค้า (<span id="total-items">0</span>)</button>
+        </footer>
+    </div>
+
+    <script>
+        let cart = JSON.parse(sessionStorage.getItem('burger_cart')) || {};
+
+        document.querySelectorAll('.burger-card').forEach(card => {
+            const id = card.getAttribute('data-id');
+            const name = card.getAttribute('data-name');
+            const price = parseInt(card.getAttribute('data-price'));
+            
+            const btnPlus = card.querySelector('.plus');
+            const btnMinus = card.querySelector('.minus');
+            const qtyCount = card.querySelector('.qty-count');
+
+            if (cart[id]) {
+                qtyCount.innerText = cart[id].qty;
+            }
+
+            btnPlus.addEventListener('click', () => {
+                if (!cart[id]) cart[id] = { name: name, price: price, qty: 0 };
+                cart[id].qty++;
+                updateUI();
+            });
+
+            btnMinus.addEventListener('click', () => {
+                if (cart[id] && cart[id].qty > 0) {
+                    cart[id].qty--;
+                    if (cart[id].qty === 0) delete cart[id];
+                    updateUI();
+                }
+            });
+
+            function updateUI() {
+                const currentQty = cart[id] ? cart[id].qty : 0;
+                qtyCount.innerText = currentQty;
+                calculateTotal();
+            }
+        });
+
+        function calculateTotal() {
+            let totalItems = 0;
+            let totalPrice = 0;
+
+            Object.keys(cart).forEach(key => {
+                totalItems += cart[key].qty;
+                totalPrice += cart[key].qty * cart[key].price;
+            });
+
+            document.getElementById('total-items').innerText = totalItems;
+            document.getElementById('total-price').innerText = `฿${totalPrice}`;
+
+            const btnGoCart = document.getElementById('btn-go-to-cart');
+            btnGoCart.disabled = totalItems === 0;
+        }
+
+        document.getElementById('btn-go-to-cart').addEventListener('click', () => {
+            sessionStorage.setItem('burger_cart', JSON.stringify(cart));
+            window.location.href = 'pages/02-cart.html';
+        });
+
+        calculateTotal();
+    </script>
+</body>
+</html>

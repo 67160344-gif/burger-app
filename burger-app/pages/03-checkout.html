@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยืนยันการสั่งซื้อ | Burger Dash</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <a href="02-cart.html" class="btn-back">⬅</a>
+            <h1>📝 ยืนยันการสั่งซื้อ</h1>
+        </header>
+
+        <main class="app-content">
+            <div id="checkout-form-section" style="max-width: 600px; margin: 0 auto;">
+                <h3 class="section-title">ข้อมูลการจัดส่ง</h3>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom: 8px; font-weight: 600;">ชื่อ-นามสกุล</label>
+                    <input type="text" id="cust-name" class="form-control" value="สมชาย สายกิน">
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom: 8px; font-weight: 600;">เบอร์โทรศัพท์</label>
+                    <input type="tel" id="cust-phone" class="form-control" value="0812345678">
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom: 8px; font-weight: 600;">ที่อยู่จัดส่ง</label>
+                    <textarea id="cust-address" class="form-control" rows="4">123/45 ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กทม.</textarea>
+                </div>
+            </div>
+
+            <div id="order-success-section" style="display: none; text-align: center; padding: 40px 0; max-width: 500px; margin: 0 auto;">
+                <div style="font-size: 5rem; margin-bottom: 10px;">👨‍🍳</div>
+                <h2 style="color: var(--primary-color); margin-bottom: 8px;">รับออเดอร์เรียบร้อย!</h2>
+                <p style="color: #747D8C; margin-top: 0;">กำลังจัดเตรียมเบอร์เกอร์สุดอร่อยให้คุณ</p>
+                
+                <div style="background: #FFF8E7; border: 2px dashed var(--secondary-color); padding: 20px; border-radius: 16px; margin: 24px 0; text-align: left;">
+                    <p style="margin: 8px 0; font-size: 1.05rem;"><strong>หมายเลขออเดอร์:</strong> <span id="res-order-id">-</span></p>
+                    <p style="margin: 8px 0; font-size: 1.05rem;"><strong>สถานะ:</strong> <span id="res-status" style="color: green; font-weight: bold;">-</span></p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <button id="btn-submit-order" class="btn btn-primary" style="margin: 0 auto; max-width: 400px;">ยืนยันและสั่งซื้ออาหาร</button>
+            <button id="btn-back-home" class="btn btn-secondary" style="display: none; margin: 0 auto; max-width: 400px;">กลับหน้าแรก</button>
+        </footer>
+    </div>
+
+    <script>
+        const btnSubmit = document.getElementById('btn-submit-order');
+        const btnHome = document.getElementById('btn-back-home');
+
+        btnSubmit.addEventListener('click', () => {
+            const address = document.getElementById('cust-address').value;
+            if (!address) {
+                alert('กรุณากรอกที่อยู่จัดส่ง');
+                return;
+            }
+
+            btnSubmit.disabled = true;
+            btnSubmit.innerText = 'กำลังส่งออเดอร์...';
+
+            setTimeout(() => {
+                document.getElementById('checkout-form-section').style.display = 'none';
+                document.getElementById('order-success-section').style.display = 'block';
+                document.getElementById('res-order-id').innerText = "BG-" + Math.floor(100000 + Math.random() * 900000);
+                document.getElementById('res-status').innerText = "กำลังปรุงเบอร์เกอร์สดใหม่ 👨‍🍳";
+                btnSubmit.style.display = 'none';
+                btnHome.style.display = 'block';
+                sessionStorage.removeItem('burger_cart');
+            }, 800);
+        });
+
+        btnHome.addEventListener('click', () => { window.location.href = '../index.html'; });
+    </script>
+</body>
+</html>
